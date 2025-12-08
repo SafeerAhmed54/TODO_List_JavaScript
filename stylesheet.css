@@ -1,0 +1,173 @@
+@font-face {
+    font-family: "Karla-Italic";
+    src: url(fonts/Karla-Italic-VariableFont_wght.ttf) format("truetype");
+    font-weight: 400 700;
+}
+
+@font-face {
+    font-family: "Karla";
+    src: url(fonts/Karla-VariableFont_wght.ttf) format("truetype");
+    font-weight: 400 700;
+}
+
+
+:root {
+    --Green: hsl(75, 94%, 57%);
+    --Green-800: hsl(75, 94%, 47%);
+    --White: hsl(0, 0%, 100%);
+    --Grey-700: hsl(0, 0%, 20%);
+    --Grey-800: hsl(0, 0%, 12%);
+    --Grey-900: hsl(0, 0%, 8%);
+
+    --border-rd-8px : 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body , input, button {
+    font-family: 'Karla', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.TODO-List-Section{
+    width: 100%;
+    height: 100dvh;
+    background-color: var(--Grey-900);
+}
+
+.container {
+    max-width: 1600px;
+    height: 100dvh;
+    margin: 0 auto
+}
+
+.row {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.input-col{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 16px
+}
+
+.task-input , .add-button{
+    width: 30%;
+    height: 48px;
+    padding: 16px;
+    outline: none;
+    border: none;
+    border-radius: var(--border-rd-8px);
+    background-color: var(--Grey-700);
+    color: var(--White);
+    transition: all 0.5s ease;
+}
+
+.task-input:focus , .add-button:hover{
+    outline: none;
+    border: none;
+    background-color: var(--Green);
+    color: var(--Grey-900);
+}
+
+.add-button{
+    width: 10%;
+}
+
+.col {
+    width: 100%;
+    height: 80%;
+    padding: 16px;
+    background-color: var(--Grey-700) ;
+    border-radius: var(--border-rd-8px);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.note{
+    margin: 0;
+    width: 250px;
+    height: 250px;
+    background-color: var(--Green);
+    border-radius: 8px;
+    overflow: hidden;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+}
+
+.note-header{
+    width: 100%;
+    height: 20%;
+    background-color: var(--Green-800);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.title{
+    width: 50%;
+}
+
+.buttons{
+    width: 30%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-btn,
+.delete-btn{
+    width: 20px;
+    height: 20px;
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    cursor: pointer;
+    background-color: transparent; 
+}
+
+.edit-btn{
+    background-image: url(icons/edit.png);
+}
+
+.delete-btn{
+    background-image: url(icons/bin.png);
+}
+
+.note-content{
+    width: 100%;
+    height: 70%;
+    padding: 16px;
+}
+
+.note-content p{
+    outline: none;
+}
+
+.note {
+    cursor: grab;
+}
+
+.note:active {
+    cursor: grabbing;
+}
