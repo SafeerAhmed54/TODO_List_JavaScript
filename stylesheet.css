@@ -14,12 +14,25 @@
 :root {
     --Green: hsl(75, 94%, 57%);
     --Green-800: hsl(75, 94%, 47%);
+    --Yellow: hsl(55, 100%, 57%);
+    --Yellow-800: hsl(55, 100%, 47%);
+    --Pink: hsl(330, 95%, 60%);
+    --Pink-800: hsl(330, 95%, 50%);
+    --Blue: hsl(200, 95%, 57%);
+    --Blue-800: hsl(200, 95%, 47%);
+    --Purple: hsl(280, 95%, 60%);
+    --Purple-800: hsl(280, 95%, 50%);
+    --Orange: hsl(30, 100%, 57%);
+    --Orange-800: hsl(30, 100%, 47%);
+    --Cyan: hsl(180, 95%, 57%);
+    --Cyan-800: hsl(180, 95%, 47%);
+
     --White: hsl(0, 0%, 100%);
     --Grey-700: hsl(0, 0%, 20%);
     --Grey-800: hsl(0, 0%, 12%);
     --Grey-900: hsl(0, 0%, 8%);
 
-    --border-rd-8px : 8px;
+    --border-rd-8px: 8px;
 }
 
 * {
@@ -28,13 +41,15 @@
     box-sizing: border-box;
 }
 
-body , input, button {
+body,
+input,
+button {
     font-family: 'Karla', sans-serif;
     font-weight: 600;
     font-size: 16px;
 }
 
-.TODO-List-Section{
+.TODO-List-Section {
     width: 100%;
     height: 100dvh;
     background-color: var(--Grey-900);
@@ -56,14 +71,15 @@ body , input, button {
     gap: 16px;
 }
 
-.input-col{
+.input-col {
     width: 100%;
     display: flex;
     flex-direction: row;
     gap: 16px
 }
 
-.task-input , .add-button{
+.task-input,
+.add-button {
     width: 30%;
     height: 48px;
     padding: 16px;
@@ -75,14 +91,15 @@ body , input, button {
     transition: all 0.5s ease;
 }
 
-.task-input:focus , .add-button:hover{
+.task-input:focus,
+.add-button:hover {
     outline: none;
     border: none;
     background-color: var(--Green);
     color: var(--Grey-900);
 }
 
-.add-button{
+.add-button {
     width: 10%;
 }
 
@@ -90,7 +107,7 @@ body , input, button {
     width: 100%;
     height: 80%;
     padding: 16px;
-    background-color: var(--Grey-700) ;
+    background-color: var(--Grey-700);
     border-radius: var(--border-rd-8px);
     display: flex;
     flex-direction: row;
@@ -98,11 +115,10 @@ body , input, button {
     align-items: center;
 }
 
-.note{
+.note {
     margin: 0;
     width: 250px;
     height: 250px;
-    background-color: var(--Green);
     border-radius: 8px;
     overflow: hidden;
     position: absolute;
@@ -111,21 +127,20 @@ body , input, button {
     justify-content: start;
 }
 
-.note-header{
+.note-header {
     width: 100%;
     height: 20%;
-    background-color: var(--Green-800);
     display: flex;
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
 }
 
-.title{
+.title {
     width: 50%;
 }
 
-.buttons{
+.buttons {
     width: 30%;
     display: flex;
     flex-direction: row;
@@ -135,7 +150,7 @@ body , input, button {
 }
 
 .edit-btn,
-.delete-btn{
+.delete-btn {
     width: 20px;
     height: 20px;
     background-size: 20px 20px;
@@ -143,24 +158,24 @@ body , input, button {
     background-position: center;
     border: none;
     cursor: pointer;
-    background-color: transparent; 
+    background-color: transparent;
 }
 
-.edit-btn{
+.edit-btn {
     background-image: url(icons/edit.png);
 }
 
-.delete-btn{
+.delete-btn {
     background-image: url(icons/bin.png);
 }
 
-.note-content{
+.note-content {
     width: 100%;
     height: 70%;
     padding: 16px;
 }
 
-.note-content p{
+.note-content p {
     outline: none;
 }
 

@@ -8,110 +8,154 @@
     <title>Document</title>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        const colorPairs = [
+            ["var(--Green)", "var(--Green-800)"],
+            ["var(--Yellow)", "var(--Yellow-800)"],
+            ["var(--Pink)", "var(--Pink-800)"],
+            ["var(--Blue)", "var(--Blue-800)"],
+            ["var(--Purple)", "var(--Purple-800)"],
+            ["var(--Orange)", "var(--Orange-800)"],
+            ["var(--Cyan)", "var(--Cyan-800)"]
+        ];
 
+        function createNote(col, data) {
+            let note = document.createElement("div");
+            note.classList.add("note");
+            note.style.left = (Number(data.left) || 0) + "px";
+            note.style.top = (Number(data.top) || 0) + "px";
+
+            let header = document.createElement("div");
+            header.classList.add("note-header");
+
+            let titleDiv = document.createElement("div");
+            titleDiv.classList.add("title");
+
+            let h3 = document.createElement("h3");
+            h3.classList.add("note-title");
+            h3.innerText = data.title;
+
+            titleDiv.appendChild(h3);
+            header.appendChild(titleDiv);
+
+            let buttons = document.createElement("div");
+            buttons.classList.add("buttons");
+
+            let editBtn = document.createElement("button");
+            editBtn.classList.add("edit-btn");
+
+            let deleteBtn = document.createElement("button");
+            deleteBtn.classList.add("delete-btn");
+
+            buttons.appendChild(editBtn);
+            buttons.appendChild(deleteBtn);
+            header.appendChild(buttons);
+
+            let content = document.createElement("div");
+            content.classList.add("note-content");
+
+            let p = document.createElement("p");
+            p.innerText = data.text;
+
+            content.appendChild(p);
+            note.appendChild(header);
+            note.appendChild(content);
+
+            const randomPair = colorPairs[Math.floor(Math.random() * colorPairs.length)];
+            header.style.backgroundColor = randomPair[0];
+            content.style.backgroundColor = randomPair[1];
+            note.style.backgroundColor = randomPair[1];
+
+            buttonsEvent(note, editBtn, deleteBtn, p);
+            col.appendChild(note);
+
+            return note;
+        }
+
+        function buttonsEvent(note, editBtn, deleteBtn, p) {
+            deleteBtn.addEventListener("click", function () {
+                note.remove();
+                saveNotes();
+            });
+
+            editBtn.addEventListener("click", function () {
+                if (!p.isContentEditable) {
+                    editBtn.style.backgroundImage = 'url("icons/diskette.png")';
+                    p.contentEditable = "true";
+                    p.focus();
+                } else {
+                    editBtn.style.backgroundImage = 'url("icons/edit.png")';
+                    p.contentEditable = "false";
+                    saveNotes();
+                }
+            });
+
+            let offsetX = 0;
+            let offsetY = 0;
+            let isDragging = false;
+
+            note.addEventListener("mousedown", function (e) {
+                isDragging = true;
+                let rect = note.getBoundingClientRect();
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+                note.style.zIndex = Date.now();
+            });
+
+            document.addEventListener("mousemove", function (e) {
+                if (!isDragging) return;
+                note.style.left = (e.clientX - offsetX) + "px";
+                note.style.top = (e.clientY - offsetY) + "px";
+            });
+
+            document.addEventListener("mouseup", function () {
+                isDragging = false;
+                saveNotes();
+            });
+        }
+
+        function saveNotes() {
+            const notes = [];
+            document.querySelectorAll(".note").forEach((note, index) => {
+                let p = note.querySelector("p");
+                let h3 = note.querySelector(".note-title");
+                notes.push({
+                    id: index + 1,
+                    title: h3.innerText,
+                    text: p.innerText,
+                    left: parseInt(note.style.left) || 0,
+                    top: parseInt(note.style.top) || 0
+                });
+            });
+            localStorage.setItem("stickyNotes", JSON.stringify(notes));
+        }
+
+        function loadNotes(col) {
+            const saved = JSON.parse(localStorage.getItem("stickyNotes"));
+            if (!saved) return;
+            saved.forEach(noteData => createNote(col, noteData));
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
             let addButton = document.querySelector(".add-button");
             let taskInput = document.querySelector(".task-input");
             let col = document.querySelector(".col");
             let count = 1;
 
             addButton.addEventListener("click", function () {
-                if (taskInput.value.trim() === "") {
-                    alert("There is no Task to enter");
-                    return;
-                }
-
-                let note = document.createElement("div");
-                note.classList.add("note");
-
-                let header = document.createElement("div");
-                header.classList.add("note-header");
-
-                let titleDiv = document.createElement("div");
-                titleDiv.classList.add("title");
-
-                let h3 = document.createElement("h3");
-                h3.classList.add("note-title");
-                h3.innerText = `Task ${count++}`;
-
-                titleDiv.appendChild(h3);
-                header.appendChild(titleDiv);
-
-                let buttonsDiv = document.createElement("div");
-                buttonsDiv.classList.add("buttons");
-
-                let editBtn = document.createElement("button");
-                editBtn.classList.add("edit-btn");
-
-                let deleteBtn = document.createElement("button");
-                deleteBtn.classList.add("delete-btn");
-
-                buttonsDiv.appendChild(editBtn);
-                buttonsDiv.appendChild(deleteBtn);
-
-                header.appendChild(buttonsDiv);
-
-                let contentDiv = document.createElement("div");
-                contentDiv.classList.add("note-content");
-
-                let p = document.createElement("p");
-                p.innerText = taskInput.value;
-                contentDiv.appendChild(p);
-
-                note.appendChild(header);
-                note.appendChild(contentDiv);
-
-                col.appendChild(note);
-
+                let data = {
+                    title: `Task ${count++}`,
+                    text: taskInput.value,
+                    left: 200,
+                    top: 200
+                };
+                createNote(col, data);
+                saveNotes();
                 taskInput.value = "";
-
-                deleteBtn.addEventListener("click", function () {
-                    note.remove();
-                });
-
-                editBtn.addEventListener("click", function () {
-                    if (!p.isContentEditable) {
-                        editBtn.style.backgroundImage = 'url("icons/diskette.png")';
-                        p.contentEditable = "true";
-                        p.focus();
-                    } else {
-                        editBtn.style.backgroundImage = 'url("icons/edit.png")';
-                        p.contentEditable = "false";
-                    }
-                });
-
-                let offsetX = 0;
-                let offsetY = 0;
-                let isDragging = false;
-
-                note.addEventListener("mousedown", function (e) {
-                    isDragging = true;
-
-                    let rect = note.getBoundingClientRect();
-                    offsetX = e.clientX - rect.left;
-                    offsetY = e.clientY - rect.top;
-
-                    note.style.zIndex = Date.now();
-                    
-                });
-
-                document.addEventListener("mousemove", function (e) {
-                    if (!isDragging) return;
-
-                    note.style.left = (e.clientX - offsetX) + "px";
-                    note.style.top = (e.clientY - offsetY) + "px";
-                });
-
-                document.addEventListener("mouseup", function () {
-                    isDragging = false;
-                });
-
             });
 
+            loadNotes(col);
         });
     </script>
-
-
 </head>
 
 <body>
@@ -122,9 +166,7 @@
                     <input type="text" name="task" id="task" class="task-input">
                     <button class="add-button">Add</button>
                 </div>
-                <div class="col">
-
-                </div>
+                <div class="col"></div>
             </div>
         </div>
     </section>
