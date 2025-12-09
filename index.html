@@ -142,6 +142,10 @@
             let count = 1;
 
             addButton.addEventListener("click", function () {
+            if (taskInput.value.trim() === ""){
+                alert("There is no task to be added");
+                return
+            }
                 let data = {
                     title: `Task ${count++}`,
                     text: taskInput.value,
