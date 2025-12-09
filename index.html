@@ -18,7 +18,7 @@
             ["var(--Cyan)", "var(--Cyan-800)"]
         ];
 
-        function createNote(col, data) {
+        function createNote(col, data, randomPair) {
             let note = document.createElement("div");
             note.classList.add("note");
             note.style.left = (Number(data.left) || 0) + "px";
@@ -60,10 +60,23 @@
             note.appendChild(header);
             note.appendChild(content);
 
-            const randomPair = colorPairs[Math.floor(Math.random() * colorPairs.length)];
-            header.style.backgroundColor = randomPair[0];
-            content.style.backgroundColor = randomPair[1];
-            note.style.backgroundColor = randomPair[1];
+            let chosenPair;
+            if (data && (data.primarycolor || data.primaycolor) && data.secondarycolor) {
+                chosenPair = [data.primarycolor || data.primaycolor, data.secondarycolor];
+            } else if (randomPair) {
+                chosenPair = randomPair;
+            } else {
+                chosenPair = colorPairs[Math.floor(Math.random() * colorPairs.length)];
+            }
+
+            header.style.backgroundColor = chosenPair[0];
+            content.style.backgroundColor = chosenPair[1];
+            note.style.backgroundColor = chosenPair[1];
+
+            note.dataset.primarycolor = chosenPair[0];
+            note.dataset.secondarycolor = chosenPair[1];
+
+
 
             buttonsEvent(note, editBtn, deleteBtn, p);
             col.appendChild(note);
@@ -118,12 +131,17 @@
             document.querySelectorAll(".note").forEach((note, index) => {
                 let p = note.querySelector("p");
                 let h3 = note.querySelector(".note-title");
+
+                const primary = note.dataset.primarycolor || null;
+                const secondary = note.dataset.secondarycolor || null;
                 notes.push({
                     id: index + 1,
-                    title: h3.innerText,
-                    text: p.innerText,
+                    title: h3 ? h3.innerText : "",
+                    text: p ? p.innerText : "",
                     left: parseInt(note.style.left) || 0,
-                    top: parseInt(note.style.top) || 0
+                    top: parseInt(note.style.top) || 0,
+                    primarycolor: primary,
+                    secondarycolor: secondary,
                 });
             });
             localStorage.setItem("stickyNotes", JSON.stringify(notes));
@@ -140,6 +158,16 @@
             let taskInput = document.querySelector(".task-input");
             let col = document.querySelector(".col");
             let count = 1;
+            let randomPair = colorPairs[Math.floor(Math.random() * colorPairs.length)];
+
+            addButton.addEventListener("mouseover", function(){
+                randomPair = colorPairs[Math.floor(Math.random() * colorPairs.length)];
+                addButton.style.backgroundColor = randomPair[1];
+            })
+
+            addButton.addEventListener("mouseleave" , function(){
+                addButton.style.backgroundColor = "hsl(0, 0%, 20%)";
+            })
 
             addButton.addEventListener("click", function () {
             if (taskInput.value.trim() === ""){
@@ -152,7 +180,8 @@
                     left: 200,
                     top: 200
                 };
-                createNote(col, data);
+                createNote(col, data, randomPair);
+                
                 saveNotes();
                 taskInput.value = "";
             });
